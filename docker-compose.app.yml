@@ -9,9 +9,10 @@ services:
     environment:
       - QDRANT_HOST=qdrant
       - QDRANT_PORT=6333
+      - QDRANT_KNOWLEDGE_COLLECTION=${QDRANT_KNOWLEDGE_COLLECTION:-enclave_knowledge}
       - ENCLAVE_ENV=${ENCLAVE_ENV:-development}
       - EMBEDDING_PROVIDER=${EMBEDDING_PROVIDER:-tinfoil}
-      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-nomic-embed-text}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-qwen-embed-text}
       - EMBEDDING_API_URL=${EMBEDDING_API_URL:-http://tinfoil-proxy:8089/v1}
       - EMBEDDING_API_KEY=${EMBEDDING_API_KEY:-${LLM_API_KEY:-}}
       - HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-0}
@@ -91,7 +92,7 @@ services:
       - TINFOIL_REASONING_EFFORT=${TINFOIL_REASONING_EFFORT:-low}
       - MAPLE_API_KEY=${MAPLE_API_KEY:-}
       - MAPLE_API_URL=${MAPLE_API_URL:-http://maple-proxy:8080/v1}
-      - TINFOIL_EMBEDDING_MODEL=${TINFOIL_EMBEDDING_MODEL:-nomic-embed-text}
+      - TINFOIL_EMBEDDING_MODEL=${TINFOIL_EMBEDDING_MODEL:-qwen-embed-text}
       - SAGE_WORKSPACE=/workspace
       - ENCLAVE_WEB_PORT=3000
       - ENCLAVE_BACKEND_URL=http://core-backend:18000
