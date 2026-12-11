@@ -228,12 +228,12 @@ if __name__ == "__main__":
     print(f"Sage/Tinfoil proxy URL: {LLM_API_URL}\n")
     
     # First, list available models
-    available_models = list_models()
-    
-    # Look for nomic model in available list
-    nomic_model = next((m for m in available_models if "nomic" in m.lower()), None)
-    test_model = nomic_model or "nomic-embed-text"
-    
+    list_models()
+    test_model = os.getenv("TINFOIL_EMBEDDING_MODEL", "qwen-embed-text")
+    vector = test_embedding(test_model, "Embedding dimension check")
+    if not vector or (test_model == "qwen-embed-text" and len(vector) != 1024):
+        raise SystemExit("Unexpected embedding response")
+
     # Clean up story sentences
     sentences = [s.strip() for s in STORY if s.strip()]
     print(f"\nStory has {len(sentences)} sentences")

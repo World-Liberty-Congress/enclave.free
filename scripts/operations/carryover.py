@@ -50,7 +50,7 @@ REQUIRED_CONFIGURED_KEYS = {"CONTENT_ENCRYPTION_KEY", "LLM_API_KEY", "EMBEDDING_
 PAYLOAD_KEYS = {"type", "chunk_id", "job_id", "source_file", "source_label", "content_ref", "embedding_provider", "embedding_model"}
 ARTIFACT_PREFIX = b"enclave-artifact::v1::"
 BUNDLE_PREFIX = b"enclave-migration::v1::"
-COLLECTION = "enclave_knowledge"
+COLLECTION = os.getenv("QDRANT_KNOWLEDGE_COLLECTION", "enclave_knowledge")
 
 
 class MigrationError(RuntimeError):

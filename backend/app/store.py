@@ -29,12 +29,12 @@ QDRANT_PORT = int(os.getenv("QDRANT_PORT", "6333"))
 # Sage. Set EMBEDDING_PROVIDER=local to use sentence-transformers instead.
 # =============================================================================
 EMBEDDING_PROVIDER = os.getenv("EMBEDDING_PROVIDER", "tinfoil").lower()
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "nomic-embed-text")
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "qwen-embed-text")
 EMBEDDING_API_URL = os.getenv("EMBEDDING_API_URL") or os.getenv("LLM_API_URL", "http://tinfoil-proxy:8089/v1")
 EMBEDDING_API_KEY = os.getenv("EMBEDDING_API_KEY") or os.getenv("LLM_API_KEY")
 
 # Collection name for knowledge base
-COLLECTION_NAME = "enclave_knowledge"
+COLLECTION_NAME = os.getenv("QDRANT_KNOWLEDGE_COLLECTION", "enclave_knowledge")
 
 # Lazy-loaded resources
 _qdrant_client = None
@@ -91,7 +91,12 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
             model=EMBEDDING_MODEL,
             input=texts,
         )
-        return [item.embedding for item in response.data]
+        items = sorted(response.data, key=lambda item: item.index)
+        if [item.index for item in items] != list(range(len(texts))):
+            raise ValueError("Embedding response does not match input indices")
+        if EMBEDDING_MODEL == "qwen-embed-text" and any(len(item.embedding) != 1024 for item in items):
+            raise ValueError("Expected 1024-dimensional Qwen embeddings")
+        return [item.embedding for item in items]
 
     model = get_embedding_model()
     embeddings = model.encode(texts, show_progress_bar=False)

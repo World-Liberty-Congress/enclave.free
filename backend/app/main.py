@@ -687,8 +687,12 @@ async def vector_search(
 
         # 2. Search Qdrant
         qdrant = get_qdrant_client()
+        # The dashboard uses a stable name even after a versioned index cutover.
+        from store import COLLECTION_NAME as knowledge_collection
         search_result = qdrant.query_points(
-            collection_name=request.collection,
+            collection_name=(
+                knowledge_collection if request.collection == "enclave_knowledge" else request.collection
+            ),
             query=query_embedding,
             limit=request.top_k,
             with_payload=True

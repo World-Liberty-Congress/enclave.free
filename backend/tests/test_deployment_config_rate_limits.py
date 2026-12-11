@@ -532,7 +532,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "https://tinfoil.example/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi k2"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "https://app.example"),
             ("CORS_ORIGINS", "https://app.example,https://admin.example"),
             ("SEARXNG_URL", "http://searxng:8080"),
@@ -548,7 +548,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
         self.assertIn("TINFOIL_API_URL=https://tinfoil.example/v1", body)
         self.assertIn("TINFOIL_API_KEY=configured-secret", body)
         self.assertIn('TINFOIL_MODEL="kimi k2"', body)
-        self.assertIn("TINFOIL_EMBEDDING_MODEL=nomic-embed-text", body)
+        self.assertIn("TINFOIL_EMBEDDING_MODEL=qwen-embed-text", body)
         self.assertIn("FRONTEND_URL=https://app.example", body)
         self.assertIn("CORS_ORIGINS=https://app.example,https://admin.example", body)
         self.assertIn("SEARXNG_URL=http://searxng:8080", body)
@@ -563,7 +563,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "https://tinfoil.example/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi k2"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "https://app.example"),
             ("CORS_ORIGINS", "https://app.example,https://admin.example"),
             ("SEARXNG_URL", "http://searxng:8080"),
@@ -582,7 +582,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
         self.assertIn("LLM_API_URL=https://tinfoil.example/v1", body)
         self.assertIn("LLM_API_KEY=configured-secret", body)
         self.assertIn('LLM_MODEL="kimi k2"', body)
-        self.assertIn("EMBEDDING_MODEL=nomic-embed-text", body)
+        self.assertIn("EMBEDDING_MODEL=qwen-embed-text", body)
         self.assertIn("FRONTEND_URL=https://app.example", body)
         self.assertIn("CORS_ORIGINS=https://app.example,https://admin.example", body)
         self.assertIn("SEARXNG_URL=http://searxng:8080", body)
@@ -691,7 +691,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "http://tinfoil-proxy:8089/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi-k2-6"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "http://localhost:5173"),
             ("CORS_ORIGINS", "http://localhost:5173"),
             ("SEARXNG_URL", "http://searxng:8080"),
@@ -707,7 +707,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
                 "fingerprint": hashlib.sha256(b"configured-secret").hexdigest(),
             },
             "TINFOIL_MODEL": "different-model",
-            "TINFOIL_EMBEDDING_MODEL": "nomic-embed-text",
+            "TINFOIL_EMBEDDING_MODEL": "qwen-embed-text",
             "FRONTEND_URL": "http://localhost:5173",
             "CORS_ORIGINS": ["http://localhost:5173"],
             "SEARXNG_URL": "http://searxng:8080",
@@ -725,7 +725,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "http://tinfoil-proxy:8089/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi-k2-6"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "http://localhost:5173"),
             ("CORS_ORIGINS", "http://localhost:5173"),
             ("SEARXNG_URL", "http://searxng:8080"),
@@ -741,7 +741,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
                 "fingerprint": hashlib.sha256(b"configured-secret").hexdigest(),
             },
             "TINFOIL_MODEL": "kimi-k2-6",
-            "TINFOIL_EMBEDDING_MODEL": "nomic-embed-text",
+            "TINFOIL_EMBEDDING_MODEL": "qwen-embed-text",
             "FRONTEND_URL": "http://localhost:5173",
             "CORS_ORIGINS": ["http://localhost:5173"],
             "SEARXNG_URL": "http://searxng:8080",
@@ -758,7 +758,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "http://tinfoil-proxy:8089/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi-k2-6"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "http://localhost:5173"),
             ("CORS_ORIGINS", "http://localhost:5173"),
             ("SEARXNG_URL", "http://searxng:8080"),
@@ -774,7 +774,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
                 "fingerprint": hashlib.sha256(b"configured-secret").hexdigest(),
             },
             "LLM_MODEL": "different-model",
-            "EMBEDDING_MODEL": "nomic-embed-text",
+            "EMBEDDING_MODEL": "qwen-embed-text",
             "FRONTEND_URL": "http://localhost:5173",
             "CORS_ORIGINS": ["http://localhost:5173"],
             "SEARXNG_URL": "http://searxng:8080",
@@ -813,7 +813,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "http://tinfoil-proxy:8089/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi-k2-6"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "http://localhost:5173"),
             ("CORS_ORIGINS", "http://localhost:5173"),
             ("SEARXNG_URL", "http://searxng:8080"),
@@ -830,7 +830,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
                     "fingerprint": hashlib.sha256(b"configured-secret").hexdigest(),
                 },
                 "TINFOIL_MODEL": "different-model",
-                "TINFOIL_EMBEDDING_MODEL": "nomic-embed-text",
+                "TINFOIL_EMBEDDING_MODEL": "qwen-embed-text",
                 "FRONTEND_URL": "http://localhost:5173",
                 "CORS_ORIGINS": ["http://localhost:5173"],
                 "SEARXNG_URL": "http://searxng:8080",
@@ -875,7 +875,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "http://tinfoil-proxy:8089/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi-k2-6"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "http://localhost:5173"),
             ("CORS_ORIGINS", "http://localhost:5173"),
             ("SEARXNG_URL", "http://searxng:8080"),
@@ -906,7 +906,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "http://tinfoil-proxy:8089/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi-k2-6"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "http://localhost:5173"),
             ("CORS_ORIGINS", "http://localhost:5173"),
             ("SEARXNG_URL", "http://searxng:8080"),
@@ -920,7 +920,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
                 "fingerprint": __import__("hashlib").sha256(b"configured-secret").hexdigest(),
             },
             "TINFOIL_MODEL": "kimi-k2-6",
-            "TINFOIL_EMBEDDING_MODEL": "nomic-embed-text",
+            "TINFOIL_EMBEDDING_MODEL": "qwen-embed-text",
             "FRONTEND_URL": "http://localhost:5173",
             "CORS_ORIGINS": ["http://localhost:5173"],
             "SEARXNG_URL": "http://searxng:8080",
@@ -940,7 +940,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "http://tinfoil-proxy:8089/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi-k2-6"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "http://localhost:5173"),
             ("CORS_ORIGINS", "http://localhost:5173"),
             ("SEARXNG_URL", "http://searxng:8080"),
@@ -954,7 +954,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
                 "fingerprint": hashlib.sha256(b"configured-secret").hexdigest(),
             },
             "LLM_MODEL": "kimi-k2-6",
-            "EMBEDDING_MODEL": "nomic-embed-text",
+            "EMBEDDING_MODEL": "qwen-embed-text",
             "FRONTEND_URL": "http://localhost:5173",
             "CORS_ORIGINS": ["http://localhost:5173"],
             "SEARXNG_URL": "http://searxng:8080",
@@ -980,7 +980,7 @@ class DeploymentConfigRateLimitsTest(unittest.TestCase):
             ("LLM_API_URL", "http://tinfoil-proxy:8089/v1"),
             ("LLM_API_KEY", "configured-secret"),
             ("LLM_MODEL", "kimi-k2-6"),
-            ("EMBEDDING_MODEL", "nomic-embed-text"),
+            ("EMBEDDING_MODEL", "qwen-embed-text"),
             ("FRONTEND_URL", "http://localhost:5173"),
             ("CORS_ORIGINS", "http://localhost:5173"),
             ("SEARXNG_URL", "http://searxng:8080"),

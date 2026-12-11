@@ -587,7 +587,7 @@ ENV_CONFIG_MAP = {
     "LLM_API_KEY": {"category": "llm", "description": "Model Provider API key for Python diagnostics and verification metadata", "requires_restart": False, "is_secret": True},
     # Embedding Settings
     "EMBEDDING_PROVIDER": {"category": "embedding", "description": "Embedding provider: tinfoil or local", "requires_restart": True, "default": "tinfoil"},
-    "EMBEDDING_MODEL": {"category": "embedding", "description": "Embedding model identifier", "requires_restart": True, "default": "nomic-embed-text"},
+    "EMBEDDING_MODEL": {"category": "embedding", "description": "Embedding model identifier", "requires_restart": True, "default": "qwen-embed-text"},
     "EMBEDDING_API_URL": {"category": "embedding", "description": "OpenAI-compatible embedding API base URL", "requires_restart": True, "default": "http://tinfoil-proxy:8089/v1"},
     "EMBEDDING_API_KEY": {"category": "embedding", "description": "Embedding API key", "requires_restart": True, "is_secret": True},
     # Email Settings (no defaults - optional, user must configure)
